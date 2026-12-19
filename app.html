@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ma journée</title>
+<meta name="claude:search" content="Planificateur de journée pour étudiants : la veille, on écrit, dicte ou photographie son emploi du temps et l'outil réorganise la journée du lendemain heure par heure, avec sessions de travail, pauses, repas, lecture d'articles, habitudes d'étude sourcées et petites phrases de motivation. Design sobre blanc et chocolat, frise verticale à cocher, export PDF. Aussi appelé agenda, emploi du temps, planning du lendemain, time blocking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121110);--ink:light-dark(#1f1a17,#f3efeb);--mute:light-dark(#6f655e,#a99f98);--line:light-dark(#e9e4df,#2d2926);--soft:light-dark(#f7f5f2,#1b1917);
+--acc:light-dark(#5b3a29,#d4b08e);--acc-ink:light-dark(#ffffff,#1f1a17);--sand:light-dark(#efe6dc,#2c251f);--stone:light-dark(#f3f1ee,#211e1c);--warn:light-dark(#a8431f,#f0a07f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-weight:600;letter-spacing:-.022em;margin:0}
+h1{font-size:clamp(36px,5.2vw,56px);line-height:1.05}
+h2{font-size:clamp(24px,2.6vw,30px);line-height:1.15;margin-bottom:10px}
+h3{font-size:18px;line-height:1.3;letter-spacing:-.01em;margin:40px 0 12px}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(5vw,20px,env(safe-area-inset-left,0px));padding-right:max(5vw,20px,env(safe-area-inset-right,0px))}
+
+.top{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.02em;text-decoration:none}
+.brand svg{flex:none}
+.mode{font-size:14px;font-weight:500;color:var(--mute);padding:6px 14px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+.intro{padding-top:56px}
+.ihead{display:flex;flex-wrap:wrap;gap:24px 32px;align-items:flex-end;justify-content:space-between}
+.date{font-size:16px;color:var(--mute);margin-bottom:12px}
+.quote{font-size:19px;color:var(--mute);margin-top:16px;max-width:32em}
+.tabs{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:999px;border:1px solid var(--line)}
+.tabs button{border:0;background:transparent;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.hero{margin-top:40px;background:var(--soft);border-radius:28px;padding:clamp(26px,4vw,48px);display:grid;gap:28px 48px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1fr) auto;align-items:end}}
+.lab{font-size:15px;color:var(--mute);font-weight:500}
+.big{font-size:clamp(26px,3.4vw,38px);line-height:1.12;font-weight:600;letter-spacing:-.022em;margin:8px 0 12px;max-width:22em}
+.meter{height:6px;border-radius:3px;background:var(--line);overflow:hidden;max-width:520px;margin-bottom:12px}
+.meter i{display:block;height:100%;background:var(--acc)}
+.nx{color:var(--mute);max-width:40em}
+.side{display:grid;gap:24px;justify-items:start}
+.figs{display:flex;flex-wrap:wrap;gap:16px 36px}
+.figs:empty{display:none}
+.fig b{display:block;font-size:30px;line-height:1.1;font-weight:600;letter-spacing:-.02em}
+.fig span{font-size:14px;color:var(--mute)}
+.fig.w b{color:var(--warn)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:999px;border:0;background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;text-align:center}
+.btn[hidden]{display:none}
+.btn:disabled{opacity:.6;cursor:progress}
+
+main{display:flex;flex-direction:column;gap:72px;padding-top:72px;padding-bottom:96px}
+.col{display:contents}
+.in{order:1}.tl{order:2}.hb{order:3}.ed{order:4}
+@media(min-width:960px){main{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:80px;align-items:start}.col{display:flex;flex-direction:column;gap:88px}}
+.hint,.muted,.note{color:var(--mute);font-size:15px}
+.hint{margin-bottom:22px;max-width:36em}
+.panel{border:1px solid var(--line);border-radius:24px;padding:22px}
+textarea{display:block;width:100%;min-height:210px;resize:vertical;border:0;border-radius:16px;padding:16px;background:var(--soft);font-size:16px;line-height:1.6}
+.partial{color:var(--mute);font-size:15px;margin-top:8px}
+.partial:empty{display:none}
+.tools{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}
+.tool{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:15px;cursor:pointer;text-align:center;line-height:1.25}
+.tool[hidden]{display:none}
+.tool svg{flex:none}
+.tool.on{background:var(--warn);border-color:var(--warn);color:#fff}
+.tool:focus-within{outline:3px solid var(--acc);outline-offset:3px}
+.imgbox{margin-top:14px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
+.imgbox[hidden]{display:none}
+.imgbox img{width:64px;height:64px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.go{width:100%;margin-top:16px}
+.status{font-size:15px;color:var(--mute);margin-top:14px}
+.status:empty{display:none}
+.how{font-size:14px;color:var(--mute);margin-top:16px}
+
+.ghost{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:600;font-size:15px;cursor:pointer;color:var(--ink)}
+.ghost:disabled{opacity:.4;cursor:default}
+.ghost[hidden]{display:none}
+.tlhead{display:flex;flex-wrap:wrap;gap:14px 16px;justify-content:space-between;align-items:center;margin-bottom:12px}
+.tlhead h2{margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.cheer{font-weight:600;color:var(--acc);margin-bottom:16px}
+.cheer:empty{display:none}
+.note{margin-bottom:18px}
+.note[hidden]{display:none}
+.list{list-style:none;margin:20px 0 0;padding:0;position:relative}
+.list::before{content:"";position:absolute;left:73px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.list li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:0 28px;margin-bottom:8px}
+.tm{font-weight:600;font-size:15px;line-height:1.2;padding-top:13px;text-align:right;font-variant-numeric:tabular-nums}
+.tm small{display:block;color:var(--mute);font-weight:500;font-size:13px;margin-top:3px}
+.card{--c:var(--stone);position:relative;min-height:var(--h,54px);background:var(--c);border-radius:16px;padding:13px 12px 13px 18px;display:flex;gap:12px;align-items:flex-start;overflow:hidden}
+.ct{flex:1}
+.ct b{display:block;font-size:17px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.meta{display:block;font-size:13px;color:var(--mute);margin-top:3px}
+.k-cours .card,.k-travail .card{--c:var(--acc);color:var(--acc-ink)}
+.k-cours .meta,.k-travail .meta{color:inherit;opacity:.75}
+.k-focus .card{--c:var(--sand)}
+.k-habit .card{--c:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.k-habit .meta{color:var(--acc);font-weight:500}
+.k-pause .card{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute);padding-block:7px;align-items:center;font-size:14px;border-radius:999px}
+.k-pause .tm{padding-top:8px;font-size:13px;color:var(--mute);font-weight:500}
+.k-pause .tm small{display:none}
+.gap{color:var(--mute);font-size:14px}
+.gap .tm{padding-top:4px;font-size:13px;color:var(--mute);font-weight:500}
+.gap div{padding:4px 0 4px 18px}
+.tick{flex:none;width:44px;height:44px;margin:-6px -4px -6px 0;border-radius:50%;border:1.5px solid currentColor;background:transparent;display:grid;place-items:center;cursor:pointer;color:inherit;opacity:.7}
+.tick svg{width:20px;height:20px;stroke:var(--c);opacity:0}
+.tick[aria-pressed=true]{background:currentColor;opacity:1}
+.tick[aria-pressed=true] svg{opacity:1}
+.done .ct b{text-decoration:line-through}
+.done .card{opacity:.6}
+.past:not(.done) .card{opacity:.7}
+.now .card{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.prog{position:absolute;left:0;bottom:0;height:3px;background:currentColor;opacity:.5}
+.up .card{--c:transparent;box-shadow:inset 0 0 0 1px var(--warn);flex-wrap:wrap;align-items:center}
+.empty{border:1px dashed var(--line);border-radius:24px;padding:32px;display:grid;gap:14px;justify-items:start;margin-top:20px}
+.empty[hidden]{display:none}
+.gh{display:grid;gap:8px;width:100%;margin-bottom:10px}
+.gh i{display:block;height:var(--h);width:var(--w);border-radius:12px;background:var(--stone)}
+.gh i.y{background:var(--sand)}
+.gh i.b{background:var(--acc);opacity:.85}
+.gh i.g{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.et{font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+
+.tips{margin:0 0 28px;padding:20px 22px 20px 40px;background:var(--soft);border-radius:20px}
+.tips li{margin-bottom:6px}.tips li:last-child{margin-bottom:0}
+.tips:empty{display:none}
+.hab{display:grid;gap:14px}
+.hcard{border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.hcard.off{opacity:.5}
+.hhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.hhead label{display:flex;flex-direction:row;align-items:center;gap:12px;font-weight:600;font-size:18px;letter-spacing:-.01em;line-height:1.3;color:var(--ink);cursor:pointer;min-height:44px;flex:1 1 220px}
+.chip{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.chip.no{color:var(--mute)}
+.hcard p{margin-top:8px}
+.why{color:var(--mute);font-size:15px}
+.src{color:var(--mute);font-size:13px}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.rules li{padding:18px 22px;border-radius:20px;background:var(--soft)}
+.rules b{display:block;font-weight:600}
+.rules .w{color:var(--warn)}
+
+.rows{border-top:1px solid var(--line)}
+details.row{border-bottom:1px solid var(--line)}
+details.row summary{list-style:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 16px;min-height:62px;padding:12px 2px;cursor:pointer}
+details.row summary::-webkit-details-marker{display:none}
+details.row summary::after{content:"Modifier";font-size:14px;font-weight:600;color:var(--acc)}
+details.row[open] summary::after{content:"Fermer"}
+.rt{font-weight:600;flex:1 1 60%}
+.rs{font-size:14px;color:var(--mute);flex:1 1 100%;order:3}
+.rbody{padding:4px 2px 24px;display:grid;gap:14px}
+.fl{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute)}
+label.chk{flex-direction:row;align-items:center;gap:10px;font-size:15px;color:var(--ink);min-height:44px}
+input,select{min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px;font-size:16px;color:var(--ink);width:100%}
+input[type=time]{padding:0 8px}
+input[type=checkbox]{min-height:0;width:22px;height:22px;accent-color:var(--acc);flex:none}
+.rfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.del{min-height:44px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:var(--warn);font-weight:600;cursor:pointer}
+.add{margin-top:16px}
+.warn{color:var(--warn);font-weight:600}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fields .chk{grid-column:1/-1}
+.sync{font-size:14px;color:var(--mute);margin-top:20px}
+.foot{padding-bottom:48px;color:var(--mute);font-size:14px}
+.fin{border-top:1px solid var(--line);padding-top:32px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+p,li,h3{text-wrap:pretty}h1,h2{text-wrap:balance}
+@media(prefers-reduced-motion:no-preference){.meter i,.prog{transition:width .4s}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" id="brand" href="./"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="8" fill="currentColor" style="color:var(--acc)"/><path d="M7.5 13.5l3.6 3.6 7.4-8" fill="none" stroke="var(--acc-ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Ma journée</a>
+    <span class="mode" id="mode">Version sans Claude</span>
+  </div>
+</header>
+
+<section class="intro wrap" aria-labelledby="title">
+  <div class="ihead">
+    <div>
+      <p class="date" id="date"></p>
+      <h1 id="title">Ta journée de demain</h1>
+      <p class="quote" id="quote"></p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Jour à organiser">
+      <button id="t-today" role="tab" aria-selected="false">Aujourd'hui</button>
+      <button id="t-tom" role="tab" aria-selected="true">Demain</button>
+    </div>
+  </div>
+  <div class="hero">
+    <div id="now" aria-live="polite"></div>
+    <div class="side">
+      <div id="figs" class="figs"></div>
+      <button id="pdf1" class="btn" hidden>Télécharger le PDF</button>
+      <a id="pdfLink" class="btn" hidden target="_blank" rel="noopener">Obtenir mon PDF</a>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="col">
+    <section class="in" aria-labelledby="h-in">
+      <h2 id="h-in">Décris ta journée</h2>
+      <p class="hint">Tes cours avec leurs horaires, ce que tu dois réviser ou rendre, le sport, les courses. Écris comme tu parles et précise ce qui est urgent.</p>
+      <div class="panel">
+        <label class="sr" for="prog">Ta journée</label>
+        <textarea id="prog" rows="8" placeholder="Exemple : cours de maths de 8h30 à 10h30, TD de chimie de 14h à 16h. Réviser l'anatomie 2h, partiel vendredi. Finir le devoir d'anglais avant 18h. Sport 1h."></textarea>
+        <p id="partial" class="partial"></p>
+        <div class="tools">
+          <button id="mic" class="tool" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span id="micLabel">Dicter</span></button>
+          <label class="tool" for="img"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Photo de l'emploi du temps</span><input type="file" id="img" accept="image/*" class="sr"></label>
+        </div>
+        <div id="imgBox" class="imgbox" hidden><img id="imgPrev" alt="Ton emploi du temps"><p id="imgMsg" class="muted"></p></div>
+        <button id="go" class="btn go">Organiser ma journée</button>
+        <p id="status" class="status" role="status"></p>
+      </div>
+      <p id="how" class="how"></p>
+    </section>
+
+    <section class="ed" aria-labelledby="h-ed">
+      <h2 id="h-ed">Ajuster</h2>
+      <p class="hint">Touche une ligne pour la modifier. Le planning se recalcule aussitôt.</p>
+      <h3>Tâches</h3>
+      <div id="tasks" class="rows"></div>
+      <button id="addTask" class="ghost add">Ajouter une tâche</button>
+      <h3>Cours et horaires fixes</h3>
+      <div id="fixed" class="rows"></div>
+      <button id="addFixed" class="ghost add">Ajouter un cours ou un rendez-vous</button>
+      <h3>Réglages</h3>
+      <div class="fields">
+        <label>Heure de lever<input type="time" id="s-wake"></label>
+        <label>Heure de coucher<input type="time" id="s-sleep"></label>
+        <label>Travail / pause<select id="s-rhythm"><option value="25/5">25 / 5 min</option><option value="50/10">50 / 10 min</option><option value="90/20">90 / 20 min</option></select></label>
+        <label>Je me concentre mieux<select id="s-peak"><option value="matin">le matin</option><option value="aprem">l'après-midi</option><option value="soir">le soir</option></select></label>
+        <label>Lecture d'articles<select id="s-articles"><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option></select></label>
+        <label class="chk"><input type="checkbox" id="s-meals"> Placer le déjeuner et le dîner</label>
+      </div>
+      <p id="sync" class="sync">Enregistré dans ce navigateur.</p>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="tl" aria-labelledby="h-tl">
+      <div class="tlhead">
+        <h2 id="h-tl">Ton planning</h2>
+        <div class="acts">
+          <button id="late" class="ghost">Je suis en retard</button>
+          <button id="undo" class="ghost" disabled>Annuler</button>
+          <button id="copy" class="ghost">Copier</button>
+          <button id="pdf2" class="ghost" hidden>PDF</button>
+        </div>
+      </div>
+      <p id="cheer" class="cheer" aria-live="polite"></p>
+      <p id="sampleNote" class="note" hidden>Journée d'exemple : remplace le texte par ta propre journée, puis clique sur « Organiser ma journée ».</p>
+      <p id="pdfNote" class="note" hidden>Le téléchargement du PDF n'est pas proposé dans cette vue.</p>
+      <div id="empty" class="empty">
+        <div class="gh" aria-hidden="true"><i class="g" style="--w:46%;--h:32px"></i><i class="b" style="--w:74%;--h:60px"></i><i class="y" style="--w:90%;--h:50px"></i><i style="--w:58%;--h:38px"></i><i class="g" style="--w:52%;--h:32px"></i></div>
+        <p class="et">Ta journée réorganisée apparaîtra ici.</p>
+        <p class="muted">Tes cours restent à leur place. Le reste se range autour : le plus important quand tu es le plus concentré, avec des pauses, les repas, la lecture d'articles et des habitudes qui aident vraiment à retenir.</p>
+        <button id="demo" class="ghost">Voir un exemple</button>
+      </div>
+      <ol id="tl" class="list"></ol>
+    </section>
+
+    <section class="hb" aria-labelledby="h-hb">
+      <h2 id="h-hb">Tes habitudes du jour</h2>
+      <p class="hint">Glissées dans ton planning. Chacune s'appuie sur des études publiées. Décoche celles que tu ne veux pas.</p>
+      <ul id="tips" class="tips"></ul>
+      <div id="habits" class="hab"></div>
+      <h3>Pour toute la journée</h3>
+      <ul id="rules" class="rules"></ul>
+    </section>
+  </div>
+</main>
+<footer class="wrap foot"><div class="fin"><p>Ma journée · fait pour les étudiants.</p><p>Les durées sont des repères : adapte-les à ton rythme.</p></div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const uid = () => Math.random().toString(36).slice(2, 9);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const toMin = s => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(s || '').trim()); if (!m || +m[1] > 23 || +m[2] > 59) return null; return +m[1] * 60 + +m[2]; };
+const fmt = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ':' + pad(m % 60); };
+const hh = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return Math.floor(m / 60) + 'h' + (m % 60 ? pad(m % 60) : ''); };
+const dur = m => { m = Math.round(m); if (m < 60) return m + ' min'; const h = Math.floor(m / 60), r = m % 60; return h + ' h' + (r ? ' ' + pad(r) : ''); };
+const keyOf = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const dateOf = tab => { const d = new Date(); if (tab === 'tomorrow') d.setDate(d.getDate() + 1); return d; };
+const keyFor = tab => keyOf(dateOf(tab));
+const dateLabel = tab => dateOf(tab).toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'});
+const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+const overlaps = (a, b) => a.s < b.e && b.s < a.e;
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+const str = (s, n = 90) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
+const T = s => { const m = toMin(s); return m == null ? '' : fmt(m); };
+const inClaude = !!window.claude;
+const SITE = '';
+const MOTS = ["Commence petit, mais commence.", "Une session à la fois.", "Le plus dur, ce sont les cinq premières minutes.", "Pas parfait, mais fait.", "La régularité bat l'intensité.", "Fais-le pour la personne que tu seras demain.", "Chaque case cochée compte.", "Tu n'as pas tout à faire aujourd'hui, seulement la suite.", "Ce que tu te rappelles seul, tu le retiens.", "Une pause bien prise fait partie du travail.", "Dormir aussi, c'est réviser.", "Avance, même lentement."];
+const CHEERS = ['Bien joué.', 'Une de plus.', 'Continue, tu avances.', 'Belle session.', "C'est comme ça qu'on progresse.", 'Encore un pas.'];
+const motOf = k => MOTS[[...k].reduce((a, c) => a + c.charCodeAt(0), 0) % MOTS.length];
+
+const FIXED_KINDS = ['cours', 'travail', 'sport', 'repas', 'perso'];
+const TASK_KINDS = ['revision', 'devoir', 'projet', 'lecture', 'sport', 'perso', 'admin'];
+const KLABEL = {revision: 'Révision', devoir: 'Devoir', projet: 'Projet', lecture: 'Lecture', sport: 'Sport', perso: 'Perso', admin: 'Admin'};
+const LABEL = {cours: 'Cours', travail: 'Travail', sport: 'Sport', repas: 'Repas', perso: 'Perso', focus: 'Concentration', light: 'Tâche légère', pause: 'Pause', routine: 'Routine', habit: 'Habitude'};
+const PRIO = {1: 'priorité haute', 2: 'priorité moyenne', 3: 'priorité basse'};
+const DEF_MIN = {revision: 90, devoir: 60, projet: 90, lecture: 45, sport: 60, perso: 30, admin: 20};
+const LS = 'ma-journee-v1';
+const JSPDF = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+const TESS = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const SAMPLE = "Cours de maths de 8h30 à 10h30\nTD de chimie de 14h à 16h\nRéviser l'anatomie 2h30, partiel vendredi\nFinir le devoir d'anglais, à rendre avant 18h, 1h\nLire 2 chapitres pour la socio, 45 min\nSport 1h\nFaire les courses 30 min\nRépondre aux mails de l'asso, 20 min";
+
+/* Habitudes insérées dans la journée, avec leurs sources */
+const HABITS = [
+  {id: 'plan', title: 'Fixe ta priorité du jour', min: 10, when: 'après le réveil',
+   how: "Relis ce planning et écris ta tâche n°1 sous la forme « Quand il est …, je commence … ».",
+   why: "Décider à l'avance quand et où tu feras une tâche augmente nettement les chances de la faire vraiment.",
+   src: 'Gollwitzer & Sheeran, 2006, méta-analyse, Advances in Experimental Social Psychology'},
+  {id: 'spaced', title: 'Révision espacée', min: 15, when: 'le matin',
+   how: "Reprends tes notes d'hier et de la semaine dernière, cache-les, puis récite l'essentiel à voix haute.",
+   why: "Revoir une notion à plusieurs jours d'écart la fait tenir bien plus longtemps que tout revoir d'un coup.",
+   src: 'Cepeda et al., 2006, Psychological Bulletin'},
+  {id: 'move', title: 'Marche de 10 minutes', min: 10, when: 'après le déjeuner',
+   how: 'Dehors si possible, sans téléphone.',
+   why: "L'activité physique est associée à une meilleure attention et une meilleure mémoire.",
+   src: 'Hillman, Erickson & Kramer, 2008, Nature Reviews Neuroscience'},
+  {id: 'recall', title: 'Rappel actif', min: 15, when: 'après ton dernier cours',
+   how: "Sans tes notes, écris tout ce que tu as retenu de la journée, puis vérifie et complète d'une autre couleur.",
+   why: "Se tester fait mieux retenir que relire : c'est l'une des deux techniques jugées les plus efficaces pour étudier.",
+   src: 'Roediger & Karpicke, 2006, Psychological Science ; Dunlosky et al., 2013'},
+  {id: 'articles', title: "Lecture d'articles", min: 20, when: 'en fin de journée',
+   how: "Lis un article lié à tes études ou à ton futur métier, puis résume-le en 3 phrases sans le regarder.",
+   why: "Résumer de mémoire transforme une simple lecture en entraînement à se rappeler.",
+   src: 'Roediger & Karpicke, 2006, Psychological Science'},
+  {id: 'night', title: 'Bilan et liste de demain, écrans coupés', min: 30, when: 'avant de dormir',
+   how: "Coche ce que tu as fini, écris ta liste pour demain en 5 minutes, puis plus d'écran.",
+   why: "Écrire sa liste du lendemain aide à s'endormir plus vite, et le sommeil consolide ce que tu as appris.",
+   src: 'Scullin et al., 2018, Journal of Experimental Psychology ; Diekelmann & Born, 2010'}
+];
+
+/* ---------- données ---------- */
+function cleanSettings(v){
+  v = v || {}; const h = {};
+  for (const x of HABITS) h[x.id] = v.habits?.[x.id] !== false;
+  return {wake: T(v.wake) || '07:00', sleep: T(v.sleep) || '23:00', rhythm: ['25/5', '50/10', '90/20'].includes(v.rhythm) ? v.rhythm : '50/10', peak: ['matin', 'aprem', 'soir'].includes(v.peak) ? v.peak : 'matin', meals: v.meals !== false, articles: [15, 20, 30, 45].includes(+v.articles) ? +v.articles : 20, habits: h};
+}
+function cleanTask(t){ const kind = TASK_KINDS.includes(t?.kind) ? t.kind : 'devoir'; return {id: str(t?.id, 20) || uid(), title: str(t?.title) || 'Tâche', min: clamp(Math.round((+t?.min || DEF_MIN[kind]) / 5) * 5, 5, 720), prio: [1, 2, 3].includes(+t?.prio) ? +t.prio : 2, when: ['auj', 'demain', 'semaine'].includes(t?.when) ? t.when : '', due: T(t?.due), focus: t?.focus === 'faible' ? 'faible' : 'fort', kind, finished: !!t?.finished}; }
+function cleanFixed(f){ const start = T(f?.start); if (!start) return null; const end = T(f?.end) || fmt(toMin(start) + 90); return {id: str(f?.id, 20) || uid(), title: str(f?.title) || 'Sans titre', start, end, kind: FIXED_KINDS.includes(f?.kind) ? f.kind : 'cours'}; }
+function cleanBlock(b){ if (!b || !isFinite(b.s) || !isFinite(b.e) || +b.e <= +b.s) return null; const o = {id: str(b.id, 40) || uid(), s: +b.s, e: +b.e, kind: str(b.kind, 12), title: str(b.title), done: !!b.done}; for (const k of ['task', 'after', 'fixed', 'habit']) if (b[k]) o[k] = str(b[k], 20); return o; }
+function cleanDay(v){ v = v || {}; const arr = a => Array.isArray(a) ? a : []; const un = {}; if (v.unplaced && typeof v.unplaced === 'object') for (const [k, m] of Object.entries(v.unplaced)) if (+m > 0) un[str(k, 20)] = +m; return {text: String(v.text ?? '').slice(0, 4000), tasks: arr(v.tasks).map(cleanTask), fixed: arr(v.fixed).map(cleanFixed).filter(Boolean), blocks: arr(v.blocks).map(cleanBlock).filter(Boolean), tips: arr(v.tips).map(s => str(s, 220)).filter(Boolean).slice(0, 3), unplaced: un, source: str(v.source, 12)}; }
+const emptyDay = () => ({text: '', tasks: [], fixed: [], blocks: [], tips: [], unplaced: {}, source: ''});
+
+/* ---------- lecture du texte sans Claude ---------- */
+const NUM = {un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10, onze: 11, douze: 12, quinze: 15, vingt: 20, trente: 30, quarante: 40, 'quarante-cinq': 45};
+function normalize(t){
+  return t
+    .replace(/\b(une|un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|quinze|vingt|trente|quarante-cinq|quarante)\s+(heures?|minutes?|min)\b/gi, (m, n, u) => NUM[n.toLowerCase()] + ' ' + u)
+    .replace(/\bune\s+demi-?\s?heure\b/gi, '30 min')
+    .replace(/\bmidi\b/gi, '12h').replace(/\bminuit\b/gi, '0h')
+    .replace(/(\d{1,2})\s*(?:h|heures?)\s*et\s*demie?/gi, '$1h30')
+    .replace(/(\d{1,2})\s*(?:h|heures?)\s*et\s*quart/gi, '$1h15')
+    .replace(/(\d{1,2})\s*heures?\s*(\d{2})(?!\d)/gi, '$1h$2')
+    .replace(/(\d{1,2})\s*heures?(?![a-zà-ÿ])/gi, '$1h')
+    .replace(/(\d{1,2})\s+h\s*(\d{2})(?!\d)/g, '$1h$2');
+}
+function tidy(s){ return cap(s.replace(/\(\s*\)/g, ' ').replace(/\s+,/g, ',').replace(/,\s*,/g, ',').replace(/^[\s,;:\-–)]+/, '').replace(/[\s,;:\-–(]+$/, '').replace(/\s{2,}/g, ' ').trim()); }
+const SUBJ = 'maths?|math[ée]matiques|physique|chimie|histoire|g[ée]o|anglais|fran[çc]ais|philo|bio|svt|droit|[ée]co|informatique|algo|anatomie|socio|psycho|espagnol|allemand|gestion|compta|marketing|statistiques?|biochimie|physiologie|litt[ée]rature|langue';
+function fixedKind(l){ if (/sport|salle de (?:sport|gym|muscu)|\bgym\b|muscu|foot|basket|courir|footing|running|piscine|natation|yoga|v[ée]lo|danse|entra[iî]nement|match/.test(l)) return 'sport'; if (/d[ée]j|d[îi]ner|repas|manger/.test(l)) return 'repas'; if (new RegExp('cours|\\btd\\b|\\btp\\b|amphi|\\bcm\\b|labo|conf[ée]rence|s[ée]minaire|exam|partiel|colle|oral|contr[ôo]le|' + SUBJ).test(l)) return 'cours'; if (/\bjob\b|boulot|\btaf\b|service|baby.?sit|livraison|stage/.test(l)) return 'travail'; return 'perso'; }
+function taskKind(l){ if (/sport|salle de (?:sport|gym|muscu)|\bgym\b|muscu|foot|basket|courir|footing|running|piscine|natation|yoga|v[ée]lo|danse/.test(l)) return 'sport'; if (/r[ée]vis|partiel|exam|fiches?|apprendre|contr[ôo]le|interro/.test(l)) return 'revision'; if (/lire|lecture|chapitre|livre|roman|article/.test(l)) return 'lecture'; if (/projet|expos|m[ée]moire|rapport/.test(l)) return 'projet'; if (/mail|admin|banque|papier|\bcaf\b|crous|dossier|inscription|formulaire|imprimer/.test(l)) return 'admin'; if (/courses|m[ée]nage|ranger|lessive|vaisselle|cuisine|appeler|famille|amis|linge/.test(l)) return 'perso'; return 'devoir'; }
+const SEP = /\n|;|•|\.\s+|\s+(?:et ensuite|ensuite|puis|et après|après ça|après cela|et enfin|enfin)\s+|\s+et\s+(?=je |j'|j’|il faut|faire |réviser |reviser |aller |lire |finir |préparer |preparer |rendre |travailler |appeler |ranger |écrire |ecrire |apprendre )/i;
+const TIMEY = /\d{1,2}\s*h\s*\d{0,2}|\d+\s*(?:min|minutes?|mn)\b|\d{1,2}:\d{2}/gi;
+const FILL = /^(?:(?:et|alors|donc|demain|aujourd'hui|ce matin|ce soir|le matin|l'après-midi|le soir|d'abord|ensuite|aussi|encore|j'ai|j’ai|je dois|je vais|je veux|je voudrais|il faut que je|il faut|je)\s+)+/i;
+const JUNK = /,?\s*(?:c'est\s+|c’est\s+)?(?:très\s+)?(?:urgent|important|prioritaire)\b|,?\s*[àa] rendre\b/gi;
+const VERB = {finisse: 'finir', fasse: 'faire', fais: 'faire', révise: 'réviser', revise: 'réviser', lise: 'lire', relise: 'relire', prépare: 'préparer', prepare: 'préparer', rende: 'rendre', aille: 'aller', vais: 'aller', écrive: 'écrire', ecrive: 'écrire', apprenne: 'apprendre', travaille: 'travailler', appelle: 'appeler', range: 'ranger', termine: 'terminer', commence: 'commencer', envoie: 'envoyer', achète: 'acheter'};
+const cleanTitle = s => tidy(s.trim().replace(/^(?:et\s+|,\s*)/i, '').replace(FILL, '').replace(JUNK, ' ').trim().replace(/^(\S+)/, w => VERB[w.toLowerCase()] || w));
+function segments(text){
+  const out = [];
+  for (const big of text.split(SEP)){
+    if (!big || !big.trim()) continue;
+    let cur = '';
+    for (const pc of big.split(/,\s*/)){
+      const core = pc.replace(TIMEY, ' ').replace(/\b(?:de|à|a|entre|et|jusqu.à)\b/gi, ' ').trim().toLowerCase();
+      const attach = !core || /^(?:pour |avant |d'ici|partiel|examen|exam |contr[ôo]le|interro|[àa] rendre|c'est |car |parce|urgent|important|si j'ai le temps|si possible|pas urgent|environ|à peu près|vers )/.test(core + ' ');
+      if (cur && attach) cur += ', ' + pc; else { if (cur) out.push(cur); cur = pc; }
+    }
+    if (cur) out.push(cur);
+  }
+  return out.map(s => s.replace(/^[\s\-–*·]+/, '').trim()).filter(s => s.length > 1);
+}
+function localParse(text){
+  const fixed = [], tasks = []; let wake = '', sleep = '';
+  const hm = (h, m) => (+h <= 23 && +(m || 0) <= 59) ? pad(+h) + ':' + pad(+(m || 0)) : '';
+  const H = '(\\d{1,2})\\s*(?:h|:)\\s*(\\d{2})?';
+  for (const raw of segments(normalize(text))){
+    let p = ' ' + raw + ' ', m;
+    const low = p.toLowerCase();
+    if ((m = new RegExp('(?:lever|réveil|reveil|debout)\\D{0,15}' + H, 'i').exec(p))){ wake = hm(m[1], m[2]); continue; }
+    if ((m = new RegExp('(?:coucher|dormir|au lit|dodo)\\D{0,15}' + H, 'i').exec(p))){ sleep = hm(m[1], m[2]); continue; }
+    const ms = [...p.matchAll(new RegExp('(?:(?:de|entre|from)\\s+)?' + H + '\\s*(?:-|–|à|a|jusqu.à|et)\\s*' + H, 'gi'))].filter(r => hm(r[1], r[2]) && hm(r[3], r[4]));
+    if (ms.length){
+      const before = p.slice(0, ms[0].index).trim().replace(FILL, '').trim();
+      ms.forEach((r, i) => {
+        const part = before ? p.slice(i ? ms[i - 1].index + ms[i - 1][0].length : 0, r.index) : p.slice(r.index + r[0].length, ms[i + 1]?.index ?? p.length);
+        fixed.push({title: cleanTitle(part) || 'Cours', start: hm(r[1], r[2]), end: hm(r[3], r[4]), kind: fixedKind((part.trim() ? part : low).toLowerCase())});
+      });
+      continue;
+    }
+    let due = '';
+    if ((m = new RegExp("(?:avant|d.ici|pour)\\s+" + H, 'i').exec(p))){ due = hm(m[1], m[2]); p = p.replace(m[0], ' '); }
+    const at = new RegExp('\\s(?:à|a|vers|dès)\\s+' + H, 'i').exec(p);
+    if (at) p = p.replace(at[0], ' ');
+    let min = 0;
+    if ((m = /(?:(?:pendant|durant|pour|environ|en)\s+)?(\d+(?:[.,]5)?)\s*h(?![a-zà-ÿ])\s*(\d{2})?/i.exec(p))){ min = Math.round(parseFloat(m[1].replace(',', '.')) * 60) + (+m[2] || 0); p = p.replace(m[0], ' '); }
+    else if ((m = /(?:(?:pendant|durant|pour|environ|en)\s+)?(\d+)\s*(?:min|minutes?|mn)/i.exec(p))){ min = +m[1]; p = p.replace(m[0], ' '); }
+    const title = cleanTitle(p) || 'Tâche';
+    if (at){ const s = hm(at[1], at[2]); if (s){ fixed.push({title, start: s, end: fmt(toMin(s) + (min || 60)), kind: fixedKind(low)}); continue; } }
+    const kind = taskKind(low);
+    const strong = /r[ée]vis|exerc|dissert|r[ée]dig|apprend|m[ée]mo|projet|devoir|code|program|[ée]tudi|fiche|lire|lecture|chapitre|expos|rapport|partiel|exam|biblio/.test(low) || new RegExp(SUBJ).test(low);
+    const focus = ['sport', 'perso', 'admin'].includes(kind) ? 'faible' : strong ? 'fort' : 'faible';
+    const prio = (due || /urgent|exam|partiel|contr[ôo]le|interro|rendre|deadline|important|priorit|oral/.test(low)) ? 1 : /si j.ai le temps|si possible|[ée]ventuellement|optionnel|bonus|pas urgent/.test(low) ? 3 : 2;
+    const when = (due || /aujourd|ce soir|demain/.test(low)) ? 'auj' : /lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|semaine/.test(low) ? 'semaine' : /rendre/.test(low) ? 'auj' : '';
+    tasks.push(cleanTask({title, min: min || DEF_MIN[kind], prio, when, due, focus, kind}));
+  }
+  return {wake, sleep, fixed: fixed.map(cleanFixed).filter(Boolean), tasks, tips: []};
+}
+
+/* ---------- planification ---------- */
+const ENERGY = {
+  matin: [[0, 2], [420, 3], [720, 2], [810, 1], [900, 2], [1260, 1]],
+  aprem: [[0, 1], [600, 2], [810, 1], [870, 3], [1110, 2], [1260, 1]],
+  soir: [[0, 1], [600, 2], [810, 1], [900, 2], [1080, 3], [1350, 1]]
+};
+function energy(t, peak, sleep){ if (t >= sleep - 60) return 0; const x = t % 1440; let v = 2; for (const [s, e] of ENERGY[peak] || ENERGY.matin) if (x >= s) v = e; return v; }
+function slotEnergy(sl, peak, sleep){ let sum = 0, c = 0; for (let t = sl.s; t < Math.min(sl.e, sl.s + 90); t += 5){ sum += energy(t, peak, sleep); c++; } return c ? sum / c : 0; }
+function freeSlots(busy, from, to){ const out = []; let c = from; for (const b of busy.filter(b => b.e > from && b.s < to).sort((a, b) => a.s - b.s)){ if (b.s > c) out.push({s: c, e: b.s}); c = Math.max(c, b.e); } if (c < to) out.push({s: c, e: to}); return out; }
+function findWindow(busy, ws, we, len, pref){ let best = null; for (let s = ws; s + len <= we; s += 5){ const iv = {s, e: s + len}; if (busy.some(b => overlaps(b, iv))) continue; if (best == null || Math.abs(s - pref) < Math.abs(best - pref)) best = s; } return best; }
+function dayBounds(S){ const wake = toMin(S.wake) ?? 420; let sleep = toMin(S.sleep) ?? 1380; if (sleep <= wake) sleep += 1440; return {wake, sleep, night: wake + 1440 - sleep}; }
+
+function plan(day, S, cutoff, keepCur){
+  const {wake, sleep} = dayBounds(S);
+  const [W, B] = S.rhythm.split('/').map(Number);
+  const HB = S.habits || {};
+  const out = [], busy = [];
+  const add = b => { out.push(b); busy.push(b); return b; };
+  for (const f of day.fixed){ const s = toMin(f.start); let e = toMin(f.end); if (s == null) continue; if (e == null) e = s + 90; if (e <= s) e += 1440; add({id: 'f-' + f.id, s, e, kind: f.kind, title: f.title, fixed: f.id}); }
+  const ids = new Set(day.tasks.map(t => t.id));
+  const started = b => b.e <= cutoff || (keepCur && b.s < cutoff);
+  for (const b of day.blocks || []){
+    const work = b.task && ids.has(b.task) && b.kind !== 'pause' && (b.done || started(b));
+    const pause = b.kind === 'pause' && ids.has(b.after) && started(b);
+    const habit = b.kind === 'habit' && HB[b.habit] && (b.done || started(b));
+    if ((work || pause || habit) && !busy.some(x => overlaps(x, b))) add({...b});
+  }
+  for (const b of out.filter(b => b.task && b.e > cutoff - B)){ const iv = {s: b.e, e: b.e + B}; if (!busy.some(x => overlaps(x, iv))) add({id: b.id + '-p', s: iv.s, e: iv.e, kind: 'pause', title: 'Pause', after: b.task}); }
+  const rw = findWindow(busy, wake, wake + 30, 30, wake);
+  if (rw != null) add({id: 'r-wake', s: rw, e: rw + 30, kind: 'routine', title: 'Réveil, douche, petit-déj'});
+  if (S.meals){
+    for (const [ws, we, pref, title] of [[690, 840, 735, 'Déjeuner'], [1110, 1290, 1170, 'Dîner']]){
+      const a = Math.max(ws, wake), z = Math.min(we, sleep - 30);
+      if (z - a < 30 || out.some(b => b.kind === 'repas' && overlaps(b, {s: ws, e: we}))) continue;
+      let len = 45, s = findWindow(busy, a, z, 45, pref);
+      if (s == null){ len = 30; s = findWindow(busy, a, z, 30, pref); }
+      if (s != null) add({id: 'm-' + ws, s, e: s + len, kind: 'repas', title});
+    }
+  }
+  for (const b of out.slice()) if (b.kind === 'cours' || b.kind === 'travail') busy.push({s: b.e, e: b.e + 10});
+  // habitudes
+  const from = Math.max(wake, cutoff);
+  const putH = (id, ws, we, len, pref, title) => {
+    if (!HB[id] || len <= 0 || out.some(b => b.habit === id)) return;
+    const a = Math.max(ws, from), z = Math.min(we, sleep);
+    if (z - a < len) return;
+    const s = findWindow(busy, a, z, len, clamp(pref, a, z - len));
+    if (s != null) add({id: 'h-' + id, s, e: s + len, kind: 'habit', title: title || HABITS.find(h => h.id === id).title, habit: id});
+  };
+  putH('night', sleep - 45, sleep, 30, sleep - 30);
+  putH('plan', wake, wake + 150, 10, wake + 30);
+  putH('spaced', wake, 720, 15, wake + 40);
+  const sport = day.tasks.some(t => t.kind === 'sport' && !t.finished) || day.fixed.some(f => f.kind === 'sport');
+  if (!sport){ const lunch = out.find(b => b.kind === 'repas' && b.s >= 600 && b.s < 900); putH('move', 720, 990, 10, lunch ? lunch.e : 780); }
+  const cours = out.filter(b => (b.kind === 'cours') && b.e <= sleep - 60);
+  const last = cours.length ? Math.max(...cours.map(b => b.e)) : null;
+  putH('recall', last ?? 960, sleep - 40, 15, last != null ? last + 10 : 1080, last != null ? 'Rappel actif des cours du jour' : 'Rappel actif de tes révisions');
+  putH('articles', 720, sleep - 30, S.articles || 20, Math.min(1245, sleep - 30 - (S.articles || 20)));
+  // tâches
+  const doneMin = id => out.filter(b => b.task === id && b.kind !== 'pause' && (b.done || (keepCur && b.s < cutoff && b.e > cutoff))).reduce((a, b) => a + b.e - b.s, 0);
+  const score = t => ({1: 30, 2: 20, 3: 8}[t.prio] || 20) + ({auj: 20, demain: 12, semaine: 4}[t.when] || 0) + (t.due ? 20 : 0) + (t.focus === 'fort' ? 3 : 0);
+  const order = day.tasks.filter(t => !t.finished).sort((a, b) => score(b) - score(a) || b.min - a.min);
+  const unplaced = {};
+  for (const t of order){
+    let rem = Math.max(0, t.min - doneMin(t.id));
+    if (!rem) continue;
+    const split = !['sport', 'perso'].includes(t.kind);
+    const strong = t.focus === 'fort' && split;
+    const kind = t.kind === 'sport' ? 'sport' : t.kind === 'perso' ? 'perso' : strong ? 'focus' : 'light';
+    const due = toMin(t.due);
+    const limit = Math.min(strong ? sleep - 45 : sleep - 30, due ?? Infinity);
+    const slots = freeSlots(busy, from, limit);
+    for (const sl of slots) sl.en = slotEnergy(sl, S.peak, sleep);
+    if (due != null) slots.sort((a, b) => a.s - b.s);
+    else if (t.kind === 'sport') slots.sort((a, b) => Math.abs(a.s - 1050) - Math.abs(b.s - 1050));
+    else if (strong) slots.sort((a, b) => b.en - a.en || a.s - b.s);
+    else slots.sort((a, b) => (a.en > 1.5) - (b.en > 1.5) || a.s - b.s);
+    const need1 = split ? Math.min(rem, W) : rem;
+    slots.sort((a, b) => (b.e - b.s >= need1) - (a.e - a.s >= need1));
+    for (const sl of slots){
+      let c = sl.s;
+      if (t.kind === 'sport' && sl.e - sl.s >= rem + 30 && out.some(b => b.kind === 'repas' && b.e === sl.s)) c += 30;
+      while (rem > 0){
+        const room = sl.e - c;
+        let L;
+        if (!split){ if (room < rem) break; L = rem; }
+        else { const n = Math.max(1, Math.ceil((rem - 10) / W)); L = Math.min(Math.ceil(rem / n / 5) * 5, rem, room); if (L < Math.min(rem, 20)) break; }
+        add({id: t.id + '-' + uid(), s: c, e: c + L, kind, title: t.title, task: t.id});
+        c += L; rem -= L;
+        const p = Math.min(B, sl.e - c);
+        if (split && p >= 5){ add({id: t.id + '-p' + uid(), s: c, e: c + p, kind: 'pause', title: 'Pause', after: t.id}); c += p; }
+      }
+      if (rem <= 0) break;
+    }
+    if (rem > 0) unplaced[t.id] = rem;
+  }
+  const isWork = b => b && b.task && b.kind !== 'pause';
+  const kept = out.filter(b => b.kind !== 'pause' || b.e <= cutoff || isWork(out.find(x => x !== b && x.s === b.e)));
+  kept.sort((a, b) => a.s - b.s || a.e - b.e);
+  return {blocks: kept, unplaced};
+}
+
+/* ---------- état ---------- */
+let state = null;
+const cur = () => state.days[keyFor(state.tab)] ||= emptyDay();
+const cutoffFor = day => (state.tab === 'today' && day.source !== 'exemple') ? Math.ceil(nowMin() / 5) * 5 : 0;
+function replan(keepCur, day = cur()){ const r = plan(day, state.settings, cutoffFor(day), keepCur); day.blocks = r.blocks; day.unplaced = r.unplaced; }
+function initial(){
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(LS) || 'null'); } catch {}
+  const st = {tab: nowMin() >= 900 ? 'tomorrow' : 'today', settings: cleanSettings(saved?.settings), days: {}};
+  if (saved?.days) for (const [k, v] of Object.entries(saved.days)) st.days[k] = cleanDay(v);
+  return st;
+}
+const status = msg => { $('status').textContent = msg; };
+let cheerT = null;
+const cheer = msg => { $('cheer').textContent = msg; clearTimeout(cheerT); cheerT = setTimeout(() => { $('cheer').textContent = ''; }, 6000); };
+const isTick = b => (b.task && b.kind !== 'pause') || b.kind === 'habit';
+
+/* ---------- annuler ---------- */
+const undos = {}; let snap = null;
+function resetSnap(){ snap = {k: keyFor(state.tab), j: JSON.stringify(cur())}; updUndo(); }
+function updUndo(){ $('undo').disabled = !(undos[keyFor(state.tab)] || []).length; }
+function commit(){
+  const k = keyFor(state.tab), j = JSON.stringify(cur());
+  if (snap && snap.k === k && snap.j !== j){ const u = undos[k] ||= []; u.push(snap.j); if (u.length > 30) u.shift(); }
+  snap = {k, j}; markDirty(k); updUndo();
+}
+
+/* ---------- sauvegarde ---------- */
+let db = null, me = null; const loaded = {}, dirty = new Set(); let saveT = null, chain = Promise.resolve();
+function lsSave(){ try { const min = keyOf(new Date(Date.now() - 7 * 864e5)); const days = {}; for (const [k, v] of Object.entries(state.days)) if (k >= min && (v.text || v.tasks.length || v.fixed.length)) days[k] = v; localStorage.setItem(LS, JSON.stringify({settings: state.settings, days})); } catch {} }
+function markDirty(k){ dirty.add(k); lsSave(); clearTimeout(saveT); saveT = setTimeout(flush, 800); }
+function setSync(s){ $('sync').textContent = {ok: 'Enregistré sur ton compte : tu retrouves ta journée sur tous tes appareils.', saving: 'Enregistrement…', err: 'Synchronisation indisponible pour le moment : enregistré dans ce navigateur.', loading: 'Chargement de ta journée…'}[s] || 'Enregistré dans ce navigateur.'; }
+function flush(){
+  if (!db || !me) return;
+  for (const k of [...dirty]){
+    if (!loaded[k]) continue;
+    dirty.delete(k);
+    const data = JSON.parse(JSON.stringify(k === 'settings' ? state.settings : {v: 1, ...(state.days[k] || emptyDay())}));
+    setSync('saving');
+    chain = chain.then(() => db.doc('data/users/' + me + '/' + k).set(data)).then(() => setSync('ok'), () => { dirty.add(k); setSync('err'); });
+  }
+}
+async function connect(){
+  if (!window.claude?.use) return;
+  const [d, u] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+  if (!d || !u) return;
+  const id = await u.id().catch(() => null);
+  if (!id) return;
+  db = d; me = id; setSync('loading');
+  await Promise.all(['settings', keyFor('today'), keyFor('tomorrow')].map(async k => {
+    let timer;
+    try {
+      const sd = await Promise.race([db.doc('data/users/' + id + '/' + k).get(), new Promise((_, rej) => { timer = setTimeout(() => rej(new Error('timeout')), 10000); })]);
+      clearTimeout(timer);
+      if (sd.exists){ const v = sd.data(); if (k === 'settings') state.settings = cleanSettings(v); else { state.days[k] = cleanDay(v); dirty.delete(k); } }
+      loaded[k] = true;
+    } catch { clearTimeout(timer); }
+  }));
+  resetSnap(); renderAll(); lsSave();
+  setSync(Object.keys(loaded).length ? 'ok' : 'err');
+  flush();
+}
+
+/* ---------- Claude (si disponible) ---------- */
+let sampleFn = null, sampleImages = false;
+function prompt(text){
+  const S = state.settings, today = state.tab === 'today';
+  return `Tu aides un étudiant à organiser sa journée. Voici son programme pour ${today ? "aujourd'hui (il est " + hh(nowMin()) + ')' : 'demain'}, ${dateLabel(state.tab)}, écrit ou dicté en vrac. Il se lève d'habitude à ${S.wake} et se couche à ${S.sleep}.
+
+Transforme-le en JSON, sans rien inventer :
+- "fixed" : tout ce qui a une heure imposée (cours, TD, TP, examen, job, rendez-vous, entraînement à heure fixe, repas à heure précise). "start" et "end" au format "HH:MM" sur 24 h ; si seule l'heure de début est donnée, estime une fin réaliste. "kind" : cours, travail (job), sport, repas ou perso.
+- "tasks" : tout ce qui est à faire sans heure imposée. "min" = durée totale en minutes (multiple de 5) ; si elle n'est pas donnée, estime-la de façon réaliste pour un étudiant. "prio" : 1 = haute (examen ou contrôle proche, devoir à rendre, urgent), 2 = moyenne, 3 = basse (« si j'ai le temps »). "when" : "auj" si ça doit être fini ce jour-là (y compris un devoir à rendre le lendemain), "demain", "semaine" si l'échéance est plus loin, "" si aucune. "due" : "HH:MM" si ça doit être fini avant une heure précise ce jour-là, sinon "". "focus" : "fort" pour ce qui demande de la concentration (réviser, exercices, rédiger, apprendre, coder), "faible" pour le reste (courses, ménage, mails, appels, papiers). "kind" : revision, devoir, projet, lecture, sport, perso ou admin.
+- "wake" et "sleep" : "HH:MM" seulement si l'étudiant donne son heure de lever ou de coucher pour ce jour, sinon "".
+- "tips" : 2 conseils de 20 mots maximum, concrets et propres à CE programme (pas de généralités), au tutoiement, sans citer d'horaire précis car le planning est calculé ensuite.
+Titres courts, avec les mots de l'étudiant.
+
+Réponds uniquement avec ce JSON :
+{"wake":"","sleep":"","fixed":[{"title":"","start":"HH:MM","end":"HH:MM","kind":"cours"}],"tasks":[{"title":"","min":60,"prio":2,"when":"","due":"","focus":"fort","kind":"devoir"}],"tips":[""]}
+
+Programme :
+"""
+${text}
+"""`;
+}
+function fromClaude(v){ const arr = a => Array.isArray(a) ? a : []; return {wake: T(v?.wake), sleep: T(v?.sleep), fixed: arr(v?.fixed).map(cleanFixed).filter(Boolean), tasks: arr(v?.tasks).map(t => cleanTask({...t, id: ''})), tips: arr(v?.tips).map(s => str(s, 220)).filter(Boolean).slice(0, 2)}; }
+
+async function organize(){
+  const text = $('prog').value.trim();
+  if (!text){ status("Décris d'abord ta journée : écris, dicte ou envoie une photo."); $('prog').focus(); return; }
+  let parsed = null, src = 'local', why = '';
+  if (sampleFn){
+    $('go').disabled = true; status('Claude lit ta journée…');
+    try { parsed = fromClaude(await sampleFn.json(prompt(text), {modelTier: 'default'})); src = 'claude'; }
+    catch (e){ if (e?.code === 'not_granted'){ sampleFn = null; updHow(); } why = 'Claude indisponible, lecture automatique utilisée. '; }
+    $('go').disabled = false;
+  }
+  if (!parsed || (!parsed.tasks.length && !parsed.fixed.length)){ parsed = localParse(text); src = 'local'; }
+  if (!parsed.tasks.length && !parsed.fixed.length){ status("Je n'ai rien reconnu. Écris une activité par ligne, par exemple : « Cours de maths de 8h à 10h » ou « Réviser l'histoire 1h »."); return; }
+  const day = cur();
+  Object.assign(day, {text, tasks: parsed.tasks, fixed: parsed.fixed, tips: parsed.tips, blocks: [], unplaced: {}, source: src});
+  if (parsed.wake || parsed.sleep){ if (parsed.wake) state.settings.wake = parsed.wake; if (parsed.sleep) state.settings.sleep = parsed.sleep; markDirty('settings'); }
+  replan(false); renderAll(); commit();
+  status(why + 'Ta journée est organisée. Vérifie les durées dans « Ajuster » si besoin.');
+  cheer(motOf(keyFor(state.tab) + text.length));
+  if (matchMedia('(max-width: 959px)').matches) $('h-tl').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+}
+
+/* ---------- photo de l'emploi du temps ---------- */
+const scripts = {};
+const loadScript = src => scripts[src] ||= new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => { delete scripts[src]; rej(new Error('load')); }; document.head.appendChild(s); });
+async function shrink(file){
+  try { const bmp = await createImageBitmap(file); const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height)); const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); return await new Promise(r => c.toBlob(b => r(b || file), 'image/jpeg', 0.85)); } catch { return file; }
+}
+function addLines(lines){
+  const p = $('prog'), add = lines.join('\n');
+  p.value = (p.value.trim() ? p.value.replace(/\s*$/, '\n') : '') + add;
+  cur().text = p.value; markDirty(keyFor(state.tab));
+}
+async function readImage(file){
+  if (!file) return;
+  $('imgBox').hidden = false; $('imgPrev').src = URL.createObjectURL(file);
+  const msg = t => { $('imgMsg').textContent = t; };
+  const img = await shrink(file);
+  if (sampleFn && sampleImages){
+    msg('Claude lit ton emploi du temps…');
+    try {
+      const r = await sampleFn(`Voici la photo de l'emploi du temps d'un étudiant. Donne uniquement les cours et activités à heure fixe du ${dateLabel(state.tab)}. Si l'emploi du temps couvre la semaine, garde seulement la colonne de ce jour ; si aucun jour n'est indiqué, prends tout. Une ligne par cours, au format exact : Nom du cours de HHhMM à HHhMM. Ajoute la salle entre parenthèses si elle est lisible. Rien d'autre. Si tu ne lis aucun horaire, réponds seulement : AUCUN.`, {images: [img]});
+      const lines = String(r.text || '').split('\n').map(s => str(s.replace(/^[\s\-*•]+/, ''), 120)).filter(s => s && !/^aucun/i.test(s));
+      if (lines.length){ addLines(lines); msg(`${lines.length} ${lines.length > 1 ? 'cours ajoutés' : 'cours ajouté'} au texte. Vérifie-les, puis clique sur « Organiser ma journée ».`); }
+      else msg("Je n'ai pas trouvé d'horaires pour ce jour sur la photo. Écris-les ou dicte-les.");
+      return;
+    } catch (e){ if (e?.code === 'not_granted') sampleImages = false; }
+  }
+  if (inClaude){ msg("La lecture automatique de photo n'est pas disponible ici. Recopie tes cours, un par ligne, avec leurs horaires."); return; }
+  msg("Lecture de la photo… cela peut prendre une minute la première fois.");
+  try {
+    await loadScript(TESS);
+    const worker = await window.Tesseract.createWorker('fra', 1, {logger: m => { if (m.status === 'recognizing text') msg('Lecture de la photo… ' + Math.round(m.progress * 100) + ' %'); }});
+    const {data} = await worker.recognize(img);
+    await worker.terminate();
+    const lines = String(data.text || '').split('\n').map(s => str(s, 120)).filter(l => /\d{1,2}\s*[h:]\s*\d{0,2}\s*(?:-|–|à|a)\s*\d{1,2}\s*[h:]/i.test(l));
+    if (lines.length){ addLines(lines); msg(`${lines.length} ${lines.length > 1 ? 'lignes avec horaires ajoutées' : 'ligne avec horaires ajoutée'} au texte. La lecture de photo n'est pas parfaite : vérifie et garde seulement les cours de ce jour.`); }
+    else msg("Je n'ai pas réussi à lire d'horaires sur cette photo. Écris-les ou dicte-les : « Cours de maths de 8h à 10h ».");
+  } catch { msg("La lecture de la photo a échoué. Écris ou dicte tes cours avec leurs horaires."); }
+}
+
+/* ---------- affichage ---------- */
+function stats(day){
+  const work = day.blocks.filter(b => b.task && b.kind !== 'pause');
+  const tasks = day.tasks.filter(t => !t.finished);
+  const missing = Object.keys(day.unplaced || {}).filter(id => tasks.some(t => t.id === id)).length;
+  return {workMin: work.reduce((a, b) => a + b.e - b.s, 0), doneMin: work.filter(b => b.done).reduce((a, b) => a + b.e - b.s, 0), habits: day.blocks.filter(b => b.kind === 'habit').length, n: tasks.length, placed: tasks.length - missing};
+}
+function sessionsOf(day){ const s = {}; for (const b of day.blocks) if (b.task && b.kind !== 'pause') (s[b.task] ||= []).push(b.id); return s; }
+function blockMeta(b, ses){
+  let m = LABEL[b.kind] || '';
+  if (b.task && b.kind !== 'pause' && ses[b.task]?.length > 1) m += ' · session ' + (ses[b.task].indexOf(b.id) + 1) + ' sur ' + ses[b.task].length;
+  if (b.fixed) m += ' · horaire fixe';
+  m += ' · ' + dur(b.e - b.s);
+  if (b.kind === 'focus') m += ' · téléphone dans une autre pièce';
+  return m;
+}
+function renderHead(){
+  const today = state.tab === 'today', day = cur();
+  $('date').textContent = cap(dateLabel(state.tab));
+  $('t-today').setAttribute('aria-selected', today); $('t-tom').setAttribute('aria-selected', !today);
+  $('title').textContent = today ? "Ta journée d'aujourd'hui" : 'Ta journée de demain';
+  $('quote').textContent = motOf(keyFor(state.tab));
+  $('mode').textContent = inClaude ? 'Version Claude' : 'Version sans Claude';
+  $('late').hidden = !today;
+  if (document.activeElement !== $('prog')) $('prog').value = day.text || '';
+  $('sampleNote').hidden = day.source !== 'exemple';
+  const can = pdfOK && day.blocks.length > 0, bridge = pdfOK === false && !!SITE && day.blocks.length > 0;
+  $('pdf1').hidden = !can; $('pdf2').hidden = !can;
+  $('pdfLink').hidden = !bridge;
+  if (bridge) $('pdfLink').href = SITE + 'app.html#plan=' + encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({k: keyFor(state.tab), tasks: day.tasks, fixed: day.fixed, tips: day.tips, s: state.settings})))));
+  $('pdfNote').hidden = !(pdfOK === false && !SITE && day.blocks.length);
+}
+function renderNow(){
+  const day = cur(), el = $('now'), today = state.tab === 'today', st = stats(day), {wake, sleep, night} = dayBounds(state.settings);
+  const put = (lab, big, nx, pct) => { el.innerHTML = `<p class="lab">${esc(lab)}</p><p class="big">${esc(big)}</p>${pct == null ? '' : `<div class="meter"><i style="width:${clamp(pct, 0, 100)}%"></i></div>`}<p class="nx">${esc(nx)}</p>`; };
+  const figs = [[dur(st.workMin), 'de travail', 0], [String(st.habits), st.habits > 1 ? 'habitudes' : 'habitude', 0], [st.placed + '/' + st.n, 'tâches casées', st.placed < st.n], today ? [dur(st.doneMin), 'déjà fait', 0] : [dur(night), 'de sommeil', night < 420]];
+  $('figs').innerHTML = day.blocks.length ? figs.map(([v, l, w]) => `<div class="fig${w ? ' w' : ''}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('') : '';
+  if (!day.blocks.length){ put(today ? 'Pour aujourd’hui' : 'Pour demain, ' + dateLabel('tomorrow'), 'Raconte ta journée, on s’occupe du reste.', "Écris-la, dicte-la ou envoie une photo de ton emploi du temps. Tu repars avec un planning heure par heure et un PDF."); return; }
+  const real = b => b.kind !== 'pause';
+  if (!today){
+    const firstC = day.blocks.find(b => b.kind === 'cours'), firstW = day.blocks.find(b => b.task && real(b));
+    put('Demain, ' + dateLabel('tomorrow'), 'Ta journée est prête.', `Lever ${hh(wake)}` + (firstC ? ` · premier cours à ${hh(firstC.s)}` : '') + (firstW ? ` · première session à ${hh(firstW.s)}` : '') + ` · coucher ${hh(sleep)}`);
+    return;
+  }
+  const t = nowMin();
+  const c = day.blocks.find(b => b.s <= t && t < b.e && real(b)) || day.blocks.find(b => b.s <= t && t < b.e);
+  const nx = day.blocks.find(b => b.s > t && real(b) && b !== c);
+  if (c) put('En ce moment · ' + (LABEL[c.kind] || ''), c.kind === 'pause' ? 'Pause : lève-toi, bois de l’eau' : c.title, 'Encore ' + dur(c.e - t) + (nx ? ' · ensuite à ' + hh(nx.s) + ' : ' + nx.title : ''), (t - c.s) / (c.e - c.s) * 100);
+  else if (t < day.blocks[0].s) put('Ta journée commence dans ' + dur(day.blocks[0].s - t), hh(day.blocks[0].s) + ' · ' + day.blocks[0].title, nx && nx !== day.blocks[0] ? 'Ensuite : ' + nx.title : 'Tout est prêt.');
+  else if (nx) put('Temps libre', 'Jusqu’à ' + hh(nx.s), 'Ensuite : ' + nx.title);
+  else put('Journée terminée', st.doneMin ? dur(st.doneMin) + ' de travail fait' : 'Repose-toi', 'Pense à préparer demain avant de dormir.');
+}
+function renderTL(){
+  const day = cur(), el = $('tl'), today = state.tab === 'today', t = nowMin();
+  $('empty').hidden = !!day.blocks.length;
+  if (!day.blocks.length){ el.innerHTML = ''; return; }
+  const ses = sessionsOf(day);
+  let prevEnd = null; const rows = [];
+  for (const b of day.blocks){
+    if (prevEnd != null && b.s - prevEnd >= 15) rows.push(`<li class="gap"><span class="tm">${fmt(prevEnd)}</span><div>Libre · ${dur(b.s - prevEnd)}</div></li>`);
+    const d = b.e - b.s, tick = isTick(b);
+    const isNow = today && b.s <= t && t < b.e, past = today && b.e <= t;
+    let meta = blockMeta(b, ses);
+    if (past && tick && !b.done) meta += ' · pas cochée';
+    if (prevEnd != null && b.s < prevEnd) meta += ' · chevauche le créneau d’avant';
+    const h = Math.round(Math.max(b.kind === 'pause' ? 36 : 54, Math.min(d * 1.15, 210)));
+    const inner = b.kind === 'pause' ? `<span>Pause · ${dur(d)}</span>` : `<div class="ct"><b>${esc(b.title)}</b><span class="meta">${esc(meta)}</span></div>`;
+    const tk = tick ? `<button class="tick" data-id="${esc(b.id)}" aria-pressed="${b.done}" aria-label="${b.done ? 'Décocher' : 'Marquer comme fait'} : ${esc(b.title)}">${CHECK}</button>` : '';
+    const bar = isNow ? `<i class="prog" style="width:${Math.round((t - b.s) / d * 100)}%"></i>` : '';
+    rows.push(`<li class="b k-${esc(b.kind)}${isNow ? ' now' : ''}${b.done ? ' done' : ''}${past ? ' past' : ''}" style="--h:${h}px"><span class="tm">${fmt(b.s)}<small>${fmt(b.e)}</small></span><div class="card">${inner}${tk}${bar}</div></li>`);
+    prevEnd = Math.max(prevEnd ?? 0, b.e);
+  }
+  for (const [x, m] of unplacedList(day)) rows.push(`<li class="up"><span class="tm">·</span><div class="card"><div class="ct"><b>Pas de place : ${esc(x.title)}</b><span class="meta">Il manque ${dur(m)}. Raccourcis une tâche, avance ton lever${today ? ' ou reporte-la' : ''}.</span></div>${today ? `<button class="ghost" data-rep="${esc(x.id)}">Reporter à demain</button>` : ''}</div></li>`);
+  el.innerHTML = rows.join('');
+}
+const unplacedList = day => Object.entries(day.unplaced || {}).map(([id, m]) => [day.tasks.find(y => y.id === id && !y.finished), m]).filter(([x]) => x);
+function rulesFor(){
+  const {wake, sleep, night} = dayBounds(state.settings);
+  return [
+    {title: 'Téléphone dans une autre pièce pendant chaque session de concentration', why: "Sa simple présence sur le bureau réduit l'attention disponible, même éteint.", src: 'Ward, Duke, Gneezy & Bos, 2017, Journal of the Association for Consumer Research'},
+    {title: 'Une vraie pause entre deux sessions : lève-toi, bois de l’eau', why: "De courtes coupures évitent la baisse d'attention sur les tâches longues.", src: 'Ariga & Lleras, 2011, Cognition'},
+    {title: `Dors au moins 7 heures : ici ${dur(night)} (coucher ${hh(sleep)}, lever ${hh(wake)})`, warn: night < 420, why: night < 420 ? "C'est moins que le minimum conseillé : avance ton coucher dans les réglages. Entre 18 et 25 ans, il faut 7 à 9 heures." : "Entre 18 et 25 ans, il faut 7 à 9 heures ; c'est pendant le sommeil que se fixe ce que tu as appris.", src: 'Hirshkowitz et al., 2015, Sleep Health ; Diekelmann & Born, 2010, Nature Reviews Neuroscience'}
+  ];
+}
+function tipsFor(day){
+  if (!day.blocks.length) return [];
+  const out = [...(day.tips || [])];
+  const top = day.tasks.filter(t => !t.finished).sort((a, b) => a.prio - b.prio || (b.due ? 1 : 0) - (a.due ? 1 : 0))[0];
+  const b = top && day.blocks.find(x => x.task === top.id && x.kind !== 'pause' && !x.done);
+  if (b && !out.length) out.push(`Ta priorité, « ${top.title} », commence à ${hh(b.s)}. Commence par elle, même si tu n'en as pas envie.`);
+  const un = unplacedList(day).length;
+  if (un) out.push(un > 1 ? `${un} tâches ne rentrent pas : reporte-les plutôt que de rogner ton sommeil.` : 'Une tâche ne rentre pas : reporte-la plutôt que de rogner ton sommeil.');
+  return out.slice(0, 3);
+}
+function renderHabits(){
+  const day = cur(), H = state.settings.habits;
+  $('tips').innerHTML = tipsFor(day).map(s => `<li>${esc(s)}</li>`).join('');
+  $('habits').innerHTML = HABITS.map(h => {
+    const b = day.blocks.find(x => x.habit === h.id), on = H[h.id];
+    const min = h.id === 'articles' ? state.settings.articles : (b ? b.e - b.s : h.min);
+    const chip = !on ? '<span class="chip no">Désactivée</span>' : b ? `<span class="chip">${hh(b.s)} · ${dur(min)}</span>` : (day.blocks.length ? '<span class="chip no">Pas de place ce jour</span>' : `<span class="chip no">${esc(h.when)} · ${dur(min)}</span>`);
+    return `<div class="hcard${on ? '' : ' off'}"><div class="hhead"><label><input type="checkbox" id="hb-${h.id}" data-h="${h.id}"${on ? ' checked' : ''}>${esc(b?.title || h.title)}</label>${chip}</div><p>${esc(h.how)}</p><p class="why">${esc(h.why)}</p><p class="src">Source : ${esc(h.src)}</p></div>`;
+  }).join('');
+  $('rules').innerHTML = rulesFor().map(r => `<li><b${r.warn ? ' class="w"' : ''}>${esc(r.title)}</b><span class="why">${esc(r.why)}</span><br><span class="src">Source : ${esc(r.src)}</span></li>`).join('');
+}
+function taskStats(day, id){ let done = 0; for (const b of day.blocks) if (b.task === id && b.kind !== 'pause' && b.done) done += b.e - b.s; return {done, miss: day.unplaced?.[id] || 0}; }
+const opt = (v, c, l) => `<option value="${esc(v)}"${String(v) === String(c) ? ' selected' : ''}>${esc(l)}</option>`;
+const WHEN = {auj: "à finir aujourd'hui", demain: 'pour demain', semaine: 'cette semaine'};
+function taskSummary(t, day){
+  const s = taskStats(day, t.id);
+  const parts = [dur(t.min), PRIO[t.prio]];
+  if (t.due) parts.push('avant ' + hh(toMin(t.due))); else if (WHEN[t.when]) parts.push(WHEN[t.when]);
+  if (t.finished) parts.push('terminée');
+  else if (s.done) parts.push(dur(s.done) + ' faites');
+  let h = esc(parts.join(' · '));
+  if (s.miss && !t.finished) h += ` · <span class="warn">${esc(dur(s.miss))} sans place</span>`;
+  return h;
+}
+const openRows = new Set();
+function taskHTML(t, day){
+  const i = 't-' + esc(t.id);
+  return `<details class="row" data-id="${esc(t.id)}"${openRows.has(t.id) ? ' open' : ''}>
+<summary><span class="rt" id="${i}-rt">${esc(t.title)}</span><span class="rs" id="${i}-rs">${taskSummary(t, day)}</span></summary>
+<div class="rbody">
+<label>Nom de la tâche<input id="${i}-title" data-f="title" value="${esc(t.title)}"></label>
+<div class="fl">
+<label>Durée (minutes)<input id="${i}-min" data-f="min" type="number" inputmode="numeric" min="5" max="720" step="5" value="${t.min}"></label>
+<label>Priorité<select id="${i}-prio" data-f="prio">${opt(1, t.prio, 'Haute')}${opt(2, t.prio, 'Moyenne')}${opt(3, t.prio, 'Basse')}</select></label>
+<label>Échéance<select id="${i}-when" data-f="when">${opt('auj', t.when, 'Ce jour-là')}${opt('demain', t.when, 'Le lendemain')}${opt('semaine', t.when, 'Cette semaine')}${opt('', t.when, 'Pas de date')}</select></label>
+<label>À finir avant<input id="${i}-due" data-f="due" type="time" value="${esc(t.due)}"></label>
+<label>Effort<select id="${i}-focus" data-f="focus">${opt('fort', t.focus, 'Concentration')}${opt('faible', t.focus, 'Léger')}</select></label>
+<label>Type<select id="${i}-kind" data-f="kind">${TASK_KINDS.map(k => opt(k, t.kind, KLABEL[k])).join('')}</select></label>
+</div>
+<div class="rfoot"><label class="chk"><input type="checkbox" id="${i}-fin" data-f="finished"${t.finished ? ' checked' : ''}> Tâche terminée</label><button class="del" data-del="${esc(t.id)}">Supprimer</button></div>
+</div></details>`;
+}
+function fixedHTML(f){
+  const i = 'f-' + esc(f.id);
+  return `<details class="row" data-id="${esc(f.id)}"${openRows.has(f.id) ? ' open' : ''}>
+<summary><span class="rt" id="${i}-rt">${esc(f.title)}</span><span class="rs" id="${i}-rs">${esc(fmt(toMin(f.start)) + ' – ' + fmt(toMin(f.end)) + ' · ' + (LABEL[f.kind] || ''))}</span></summary>
+<div class="rbody">
+<label>Nom<input id="${i}-title" data-f="title" value="${esc(f.title)}"></label>
+<div class="fl">
+<label>Début<input id="${i}-start" data-f="start" type="time" value="${esc(f.start)}"></label>
+<label>Fin<input id="${i}-end" data-f="end" type="time" value="${esc(f.end)}"></label>
+<label>Type<select id="${i}-kind" data-f="kind">${FIXED_KINDS.map(k => opt(k, f.kind, LABEL[k])).join('')}</select></label>
+</div>
+<div class="rfoot"><span></span><button class="del" data-del="${esc(f.id)}">Supprimer</button></div>
+</div></details>`;
+}
+function renderEditors(){
+  const day = cur();
+  $('tasks').innerHTML = day.tasks.length ? day.tasks.map(t => taskHTML(t, day)).join('') : '<p class="muted" style="padding:14px 2px">Aucune tâche pour l’instant.</p>';
+  $('fixed').innerHTML = day.fixed.length ? day.fixed.map(fixedHTML).join('') : '<p class="muted" style="padding:14px 2px">Aucun cours ni rendez-vous à heure fixe.</p>';
+}
+function updSummaries(){
+  const day = cur();
+  for (const t of day.tasks){ const rs = $('t-' + t.id + '-rs'), rt = $('t-' + t.id + '-rt'); if (rs) rs.innerHTML = taskSummary(t, day); if (rt) rt.textContent = t.title; }
+  for (const f of day.fixed){ const rs = $('f-' + f.id + '-rs'), rt = $('f-' + f.id + '-rt'); if (rs) rs.textContent = fmt(toMin(f.start)) + ' – ' + fmt(toMin(f.end)) + ' · ' + (LABEL[f.kind] || ''); if (rt) rt.textContent = f.title; }
+}
+function renderSettings(){ const S = state.settings; $('s-wake').value = S.wake; $('s-sleep').value = S.sleep; $('s-rhythm').value = S.rhythm; $('s-peak').value = S.peak; $('s-articles').value = String(S.articles); $('s-meals').checked = S.meals; }
+function updHow(){ $('how').textContent = sampleFn ? 'Claude lit ton texte et tes photos, même en vrac, et repère horaires, durées et urgences.' : 'Astuce : une idée par ligne, avec les horaires (« de 8h à 10h ») et les durées (« 1h30 »). Sur téléphone, le micro du clavier marche aussi.'; }
+let lastKey = null, lastSig = null;
+function sig(){ const day = cur(), t = nowMin(); return state.tab + (day.blocks.find(b => b.s <= t && t < b.e)?.id || '') + '|' + day.blocks.filter(b => b.e <= t).length; }
+function renderAll(){ lastKey = keyFor('today'); lastSig = sig(); renderHead(); renderNow(); renderTL(); renderEditors(); renderHabits(); renderSettings(); updUndo(); }
+function refresh(){ renderHead(); renderNow(); renderTL(); renderHabits(); updSummaries(); }
+
+/* ---------- PDF ---------- */
+let pdfOK = inClaude ? null : true, dlCap = null;
+async function buildPDF(){
+  await loadScript(JSPDF);
+  const {jsPDF} = window.jspdf;
+  const doc = new jsPDF({unit: 'mm', format: 'a4'});
+  const day = cur(), st = stats(day), {wake, sleep} = dayBounds(state.settings), ses = sessionsOf(day);
+  const P = s => String(s ?? '').replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/…/g, '...').replace(/œ/g, 'oe').replace(/Œ/g, 'OE').replace(/[\u00a0\u202f]/g, ' ').replace(/[^\x20-\xff]/g, '');
+  const C = {choco: [59, 34, 25], car: [232, 168, 98], ink: [43, 27, 20], mute: [122, 100, 88], line: [226, 214, 205], warn: [180, 68, 31], white: [255, 255, 255],
+    cours: [91, 58, 41], travail: [91, 58, 41], focus: [239, 230, 220], light: [243, 241, 238], repas: [243, 241, 238], sport: [243, 241, 238], perso: [243, 241, 238], routine: [243, 241, 238], habit: [255, 255, 255], soft: [247, 245, 242]};
+  const Wd = 210, M = 16, R = Wd - M;
+  let y = 0, page = 1;
+  const font = (w, s, c) => { doc.setFont('helvetica', w); doc.setFontSize(s); doc.setTextColor(...c); };
+  const footer = () => { font('normal', 8, C.mute); doc.text(P('Ma journée · ' + cap(dateLabel(state.tab))), M, 289); doc.text(String(page), R, 289, {align: 'right'}); };
+  const need = h => { if (y + h > 279){ footer(); doc.addPage(); page++; y = 20; } };
+  const h2 = t => { need(16); font('bold', 15, C.ink); doc.text(P(t), M, y); y += 8; };
+  doc.setFillColor(...C.cours); doc.rect(0, 0, Wd, 46, 'F');
+  font('bold', 26, C.white); doc.text('Ma journée', M, 21);
+  font('normal', 12, C.white); doc.text(P(cap(dateLabel(state.tab))), M, 30);
+  font('normal', 10, [230, 214, 200]); doc.text(P(`Lever ${hh(wake)}   ·   ${dur(st.workMin)} de travail   ·   ${st.habits} habitudes   ·   coucher ${hh(sleep)}`), M, 39);
+  font('italic', 10, [230, 214, 200]); doc.text(P('« ' + motOf(keyFor(state.tab)) + ' »'), R, 21, {align: 'right'});
+  y = 58;
+  h2('Ton planning');
+  font('normal', 9, C.mute); doc.text(P('Coche chaque case quand c’est fait.'), M, y - 2); y += 4;
+  const X = M + 20, BW = R - X;
+  let prevEnd = null;
+  for (const b of day.blocks){
+    if (prevEnd != null && b.s - prevEnd >= 15){ need(6); font('normal', 8.5, C.mute); doc.text(P('Libre · ' + dur(b.s - prevEnd)), X + 4, y + 3.6); y += 6; }
+    prevEnd = Math.max(prevEnd ?? 0, b.e);
+    const d = b.e - b.s;
+    if (b.kind === 'pause'){
+      need(7); font('normal', 8, C.mute); doc.text(fmt(b.s), X - 4, y + 3.9, {align: 'right'});
+      doc.setDrawColor(...C.line); doc.setLineWidth(0.3); doc.setLineDashPattern([1, 1], 0); doc.roundedRect(X, y, BW, 5.6, 1.6, 1.6, 'S'); doc.setLineDashPattern([], 0);
+      doc.text(P('Pause · ' + dur(d)), X + 4, y + 3.9); y += 7; continue;
+    }
+    const tick = isTick(b), darkBg = b.kind === 'cours' || b.kind === 'travail';
+    font('bold', 10.5, C.ink);
+    const tl = doc.splitTextToSize(P(b.title), BW - (tick ? 18 : 8));
+    const h = 5 + tl.length * 4.4 + 4.6;
+    need(h + 2);
+    font('bold', 9.5, C.ink); doc.text(fmt(b.s), X - 4, y + 5, {align: 'right'});
+    font('normal', 8, C.mute); doc.text(fmt(b.e), X - 4, y + 9, {align: 'right'});
+    doc.setFillColor(...(C[b.kind] || C.routine)); doc.setDrawColor(...C.line); doc.setLineWidth(0.3); doc.roundedRect(X, y, BW, h, 2.2, 2.2, b.kind === 'habit' ? 'FD' : 'F');
+    const tc = darkBg ? C.white : C.ink;
+    font('bold', 10.5, tc); doc.text(tl, X + 4, y + 5.6);
+    font('normal', 8, tc); doc.text(P(blockMeta(b, ses)), X + 4, y + 5 + tl.length * 4.4 + 1.8);
+    if (tick){
+      const bx = R - 9, by = y + h / 2 - 2.7;
+      doc.setFillColor(...C.white); doc.setDrawColor(...C.ink); doc.setLineWidth(0.35); doc.roundedRect(bx, by, 5.4, 5.4, 1, 1, 'FD');
+      if (b.done){ doc.setLineWidth(0.7); doc.line(bx + 1.2, by + 2.8, bx + 2.3, by + 4); doc.line(bx + 2.3, by + 4, bx + 4.3, by + 1.4); }
+    }
+    y += h + 2;
+  }
+  const un = unplacedList(day);
+  if (un.length){ y += 2; for (const [x, m] of un){ need(6); font('bold', 9.5, C.warn); doc.text(P(`Pas de place : ${x.title} (il manque ${dur(m)})`), X, y + 3.5); y += 6; } }
+  const tips = tipsFor(day);
+  if (tips.length){
+    y += 8; h2('Pour ta journée');
+    for (const s of tips){ font('normal', 10, C.ink); const ls = doc.splitTextToSize(P(s), R - M - 6); need(ls.length * 4.6 + 2); doc.text('•', M, y); doc.text(ls, M + 5, y); y += ls.length * 4.6 + 2.5; }
+  }
+  const hbs = day.blocks.filter(b => b.kind === 'habit');
+  if (hbs.length){
+    y += 8; h2('Tes habitudes du jour');
+    font('normal', 9, C.mute); doc.text(P('Chacune est placée dans ton planning et repose sur des études.'), M, y - 2); y += 4;
+    for (const b of hbs){
+      const hab = HABITS.find(x => x.id === b.habit); if (!hab) continue;
+      const w = R - M - 10;
+      font('normal', 9.5, C.ink); const how = doc.splitTextToSize(P(hab.how), w);
+      font('normal', 9, C.mute); const why = doc.splitTextToSize(P(hab.why), w);
+      font('normal', 7.5, C.mute); const src = doc.splitTextToSize(P('Source : ' + hab.src), w);
+      const h = 8 + how.length * 4.3 + 1.5 + why.length * 4.1 + 1.5 + src.length * 3.4 + 3;
+      need(h + 3);
+      doc.setFillColor(...C.soft); doc.roundedRect(M, y, R - M, h, 2.2, 2.2, 'F');
+      font('bold', 10.5, C.ink); doc.text(P(`${hh(b.s)}  ·  ${b.title}  (${dur(b.e - b.s)})`), M + 5, y + 6.5);
+      let yy = y + 11.5;
+      font('normal', 9.5, C.ink); doc.text(how, M + 5, yy); yy += how.length * 4.3 + 1.5;
+      font('normal', 9, C.mute); doc.text(why, M + 5, yy); yy += why.length * 4.1 + 1.5;
+      font('normal', 7.5, C.mute); doc.text(src, M + 5, yy);
+      y += h + 3;
+    }
+  }
+  y += 6; h2('Pour toute la journée');
+  for (const r of rulesFor()){
+    const w = R - M - 6;
+    font('bold', 10, r.warn ? C.warn : C.ink); const tl = doc.splitTextToSize(P(r.title), w);
+    font('normal', 9, C.mute); const why = doc.splitTextToSize(P(r.why), w);
+    font('normal', 7.5, C.mute); const src = doc.splitTextToSize(P('Source : ' + r.src), w);
+    const h = tl.length * 4.5 + why.length * 4.1 + src.length * 3.4 + 4;
+    need(h + 2);
+    font('bold', 10, r.warn ? C.warn : C.ink); doc.text('•', M, y); doc.text(tl, M + 5, y); let yy = y + tl.length * 4.5;
+    font('normal', 9, C.mute); doc.text(why, M + 5, yy); yy += why.length * 4.1;
+    font('normal', 7.5, C.mute); doc.text(src, M + 5, yy);
+    y += h + 2;
+  }
+  y += 6; need(14); font('bold', 13, C.cours); doc.text(P(motOf(keyFor(state.tab) + 'fin')), Wd / 2, y + 4, {align: 'center'});
+  footer();
+  return doc;
+}
+async function downloadPDF(){
+  const day = cur();
+  if (!day.blocks.length){ status("Organise d'abord ta journée."); return; }
+  const name = 'ma-journee-' + keyFor(state.tab) + '.pdf';
+  status('Création du PDF…');
+  try {
+    const doc = await buildPDF();
+    if (inClaude){
+      if (!dlCap){ status("Le téléchargement n'est pas proposé dans cette vue."); return; }
+      await dlCap.save({filename: name, data: doc.output('blob')});
+      status('PDF enregistré.');
+    } else { doc.save(name); status('PDF téléchargé : ' + name); }
+  } catch (e){
+    status(e?.code === 'declined' ? 'Téléchargement annulé.' : e?.code === 'rate_limited' ? 'Un téléchargement est déjà en attente : réessaie dans un instant.' : "Impossible de créer le PDF. Vérifie ta connexion et réessaie.");
+  }
+}
+
+/* ---------- actions ---------- */
+function findIn(listName, el){ const id = el.closest('[data-id]')?.dataset.id; return cur()[listName].find(x => x.id === id); }
+function report(id){
+  const day = cur(), t = day.tasks.find(x => x.id === id), left = day.unplaced?.[id];
+  if (!t || !left) return;
+  const tk = keyFor('tomorrow'), tom = state.days[tk] ||= emptyDay();
+  tom.tasks.push({...t, id: uid(), min: left, when: t.when === 'demain' ? 'auj' : t.when, finished: false});
+  if (t.min - left < 5) day.tasks = day.tasks.filter(x => x !== t); else t.min -= left;
+  replan(true);
+  const r = plan(tom, state.settings, 0, false); tom.blocks = r.blocks; tom.unplaced = r.unplaced; tom.source ||= 'report';
+  renderAll(); commit(); markDirty(tk);
+  status(`« ${t.title} » est ajoutée à demain.`);
+}
+
+function start(data){
+  state = data && data.settings && data.days ? {tab: data.tab === 'today' ? 'today' : 'tomorrow', settings: cleanSettings(data.settings), days: Object.fromEntries(Object.entries(data.days).map(([k, v]) => [k, cleanDay(v)]))} : initial();
+  if (!inClaude && location.hash.startsWith('#plan=')){
+    try {
+      const v = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(location.hash.slice(6))))));
+      const k = /^\d{4}-\d{2}-\d{2}$/.test(v.k) ? v.k : keyFor('tomorrow');
+      state.settings = cleanSettings(v.s || state.settings);
+      state.days[k] = cleanDay({tasks: v.tasks, fixed: v.fixed, tips: v.tips, source: 'claude'});
+      state.tab = k === keyFor('today') ? 'today' : 'tomorrow';
+      if (k === keyFor(state.tab)) replan(false); else { const r = plan(state.days[k], state.settings, 0, false); state.days[k].blocks = r.blocks; state.days[k].unplaced = r.unplaced; }
+      history.replaceState(null, '', location.pathname);
+      lsSave();
+      setTimeout(() => status('Ton planning préparé avec Claude est là. Télécharge ton PDF en haut de la page.'), 0);
+    } catch {}
+  }
+  resetSnap(); updHow(); renderAll();
+  if (inClaude){ $('brand').removeAttribute('href'); if (SITE) $('brand').href = SITE; }
+
+  $('t-today').onclick = () => { state.tab = 'today'; resetSnap(); renderAll(); status(''); };
+  $('t-tom').onclick = () => { state.tab = 'tomorrow'; resetSnap(); renderAll(); status(''); };
+  $('go').onclick = organize;
+  $('prog').addEventListener('input', () => { cur().text = $('prog').value; markDirty(keyFor(state.tab)); });
+  $('prog').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); organize(); } });
+  $('img').addEventListener('change', e => { readImage(e.target.files?.[0]); e.target.value = ''; });
+  $('demo').onclick = () => {
+    const day = cur(), p = localParse(SAMPLE);
+    Object.assign(day, {text: SAMPLE, tasks: p.tasks, fixed: p.fixed, tips: [], blocks: [], unplaced: {}, source: 'exemple'});
+    replan(false); renderAll(); commit(); status('');
+  };
+  $('late').onclick = () => { const day = cur(); if (day.source === 'exemple') day.source = 'local'; replan(false); refresh(); commit(); status(day.blocks.length ? 'Recalé à partir de maintenant.' : ''); };
+  $('undo').onclick = () => {
+    const k = keyFor(state.tab), s = undos[k]?.pop(); if (!s) return;
+    const txt = cur().text; state.days[k] = cleanDay(JSON.parse(s)); state.days[k].text = txt;
+    snap = {k, j: JSON.stringify(state.days[k])}; renderAll(); markDirty(k); status('Dernière modification annulée.');
+  };
+  $('copy').onclick = async () => {
+    const day = cur();
+    const lines = day.blocks.map(b => `${fmt(b.s)}–${fmt(b.e)}  ${b.kind === 'pause' ? 'Pause' : b.title}${b.done ? '  ✓' : ''}`);
+    try { await navigator.clipboard.writeText(['Ma journée · ' + dateLabel(state.tab), '', ...lines].join('\n')); status('Planning copié.'); } catch { status('Le navigateur a refusé la copie.'); }
+  };
+  $('pdf1').onclick = downloadPDF; $('pdf2').onclick = downloadPDF;
+  $('tl').addEventListener('click', e => {
+    const tk = e.target.closest('.tick');
+    if (tk){
+      const id = tk.dataset.id, b = cur().blocks.find(x => x.id === id); if (!b) return;
+      b.done = !b.done; replan(true); refresh(); commit();
+      if (b.done){ const left = cur().blocks.filter(x => isTick(x) && !x.done).length; cheer(left ? CHEERS[Math.floor(Math.random() * CHEERS.length)] + (left <= 2 ? ` Plus que ${left}.` : '') : 'Tout est coché. Journée réussie.'); }
+      $('tl').querySelector(`.tick[data-id="${CSS.escape(id)}"]`)?.focus();
+      return;
+    }
+    const rep = e.target.closest('[data-rep]'); if (rep) report(rep.dataset.rep);
+  });
+  $('habits').addEventListener('change', e => {
+    const id = e.target.dataset.h; if (!id) return;
+    state.settings.habits[id] = e.target.checked; markDirty('settings');
+    if (cur().blocks.length){ replan(true); refresh(); commit(); } else renderHabits();
+    $('hb-' + id)?.focus();
+  });
+  for (const box of ['tasks', 'fixed']) $(box).addEventListener('toggle', e => { const id = e.target.dataset?.id; if (id) e.target.open ? openRows.add(id) : openRows.delete(id); }, true);
+  $('tasks').addEventListener('input', e => { if (e.target.dataset.f !== 'title') return; const t = findIn('tasks', e.target); if (t){ t.title = str(e.target.value) || 'Tâche'; const rt = $('t-' + t.id + '-rt'); if (rt) rt.textContent = t.title; } });
+  $('tasks').addEventListener('change', e => {
+    const f = e.target.dataset.f, t = findIn('tasks', e.target); if (!f || !t) return;
+    const v = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+    if (f === 'min'){ t.min = clamp(Math.round((+v || t.min) / 5) * 5, 5, 720); e.target.value = t.min; }
+    else if (f === 'prio') t.prio = +v;
+    else if (f === 'title') t.title = str(v) || 'Tâche';
+    else if (f === 'due') t.due = T(v);
+    else if (f === 'finished') t.finished = v;
+    else if (f === 'kind'){ t.kind = v; if (['sport', 'perso', 'admin'].includes(v)){ t.focus = 'faible'; const s = $('t-' + t.id + '-focus'); if (s) s.value = 'faible'; } }
+    else t[f] = v;
+    replan(true); refresh(); commit();
+  });
+  $('tasks').addEventListener('click', e => {
+    const id = e.target.closest('[data-del]')?.dataset.del; if (!id) return;
+    const day = cur(), t = day.tasks.find(x => x.id === id);
+    day.tasks = day.tasks.filter(x => x.id !== id); replan(true); renderAll(); commit();
+    status(`« ${t?.title || 'Tâche'} » supprimée. « Annuler » pour la remettre.`);
+  });
+  $('fixed').addEventListener('input', e => { if (e.target.dataset.f !== 'title') return; const x = findIn('fixed', e.target); if (x){ x.title = str(e.target.value) || 'Sans titre'; const rt = $('f-' + x.id + '-rt'); if (rt) rt.textContent = x.title; } });
+  $('fixed').addEventListener('change', e => {
+    const f = e.target.dataset.f, x = findIn('fixed', e.target); if (!f || !x) return;
+    const v = e.target.value;
+    if (f === 'start' || f === 'end'){ const m = T(v); if (!m){ e.target.value = x[f]; return; } x[f] = m; }
+    else if (f === 'title') x.title = str(v) || 'Sans titre';
+    else x[f] = v;
+    replan(true); refresh(); commit();
+  });
+  $('fixed').addEventListener('click', e => {
+    const id = e.target.closest('[data-del]')?.dataset.del; if (!id) return;
+    const day = cur(), x = day.fixed.find(y => y.id === id);
+    day.fixed = day.fixed.filter(y => y.id !== id); replan(true); renderAll(); commit();
+    status(`« ${x?.title || 'Horaire'} » supprimé. « Annuler » pour le remettre.`);
+  });
+  $('addTask').onclick = () => {
+    const day = cur(), t = cleanTask({id: uid(), title: 'Nouvelle tâche', min: 60, prio: 2, when: 'auj', focus: 'fort', kind: 'devoir'});
+    day.tasks.push(t); openRows.add(t.id); replan(true); renderAll(); commit();
+    const inp = $('t-' + t.id + '-title'); if (inp){ inp.focus(); inp.select(); }
+  };
+  $('addFixed').onclick = () => {
+    const day = cur(), {wake} = dayBounds(state.settings), s = Math.min(1320, Math.max(wake + 60, Math.ceil((state.tab === 'today' ? nowMin() : wake) / 60) * 60 + 60));
+    const f = cleanFixed({id: uid(), title: 'Cours', start: fmt(s), end: fmt(s + 60), kind: 'cours'});
+    day.fixed.push(f); openRows.add(f.id); replan(true); renderAll(); commit();
+    const inp = $('f-' + f.id + '-title'); if (inp){ inp.focus(); inp.select(); }
+  };
+  const onSet = () => {
+    const S = state.settings;
+    S.wake = T($('s-wake').value) || S.wake; S.sleep = T($('s-sleep').value) || S.sleep;
+    S.rhythm = $('s-rhythm').value; S.peak = $('s-peak').value; S.articles = +$('s-articles').value || 20; S.meals = $('s-meals').checked;
+    markDirty('settings');
+    if (cur().blocks.length || cur().tasks.length){ replan(true); refresh(); commit(); } else { renderNow(); renderHabits(); }
+  };
+  for (const id of ['s-wake', 's-sleep', 's-rhythm', 's-peak', 's-articles', 's-meals']) $(id).addEventListener('change', onSet);
+
+  addEventListener('claude:export', e => e.detail.setRows('#tl', cur().blocks.map(b => ({'Début': fmt(b.s), 'Fin': fmt(b.e), 'Activité': b.kind === 'pause' ? 'Pause' : b.title, 'Type': LABEL[b.kind] || b.kind, 'Fait': b.done ? 'oui' : ''}))));
+
+  const tick = () => {
+    if (keyFor('today') !== lastKey){ resetSnap(); renderAll(); return; }
+    const s = sig();
+    if (s !== lastSig){ lastSig = s; renderTL(); }
+    else { const t = nowMin(), c = cur().blocks.find(b => b.s <= t && t < b.e), bar = document.querySelector('#tl .now .prog'); if (bar && c) bar.style.width = Math.round((t - c.s) / (c.e - c.s) * 100) + '%'; }
+    renderNow();
+  };
+  setInterval(tick, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+
+  /* micro : dictée Claude, sinon reconnaissance vocale du navigateur */
+  const mic = $('mic'), micLabel = $('micLabel'), partial = $('partial');
+  const onFinal = text => { const p = $('prog'); p.value = (p.value.trim() ? p.value.replace(/\s*$/, ' ') : '') + text.trim(); partial.textContent = ''; cur().text = p.value; markDirty(keyFor(state.tab)); };
+  const setMic = on => { mic.classList.toggle('on', on); mic.setAttribute('aria-pressed', on); micLabel.textContent = on ? 'Arrêter la dictée' : 'Dicter'; if (!on) partial.textContent = ''; };
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!inClaude && SR){
+    let rec = null, on = false;
+    mic.hidden = false;
+    mic.onclick = () => {
+      if (on){ rec?.stop(); return; }
+      rec = new SR(); rec.lang = 'fr-FR'; rec.continuous = true; rec.interimResults = true;
+      rec.onresult = e => { let interim = ''; for (let i = e.resultIndex; i < e.results.length; i++){ const r = e.results[i]; if (r.isFinal) onFinal(r[0].transcript); else interim += r[0].transcript; } partial.textContent = interim; };
+      rec.onend = () => { on = false; setMic(false); };
+      rec.onerror = e => { on = false; setMic(false); if (e.error === 'not-allowed' || e.error === 'service-not-allowed') status('Micro refusé : autorise-le dans les réglages de ton navigateur.'); };
+      try { rec.start(); on = true; setMic(true); } catch { status('La dictée ne marche pas dans ce navigateur. Essaie Chrome, Edge ou Safari.'); }
+    };
+  }
+
+  if (inClaude){
+    connect().catch(() => setSync('err'));
+    (async () => {
+      try { sampleFn = await window.claude.use('sample') ?? null; if (sampleFn) sampleImages = !!(await sampleFn.limits?.())?.images; } catch { sampleFn = null; }
+      updHow();
+    })();
+    (async () => { try { dlCap = await window.claude.use('downloads') ?? null; } catch { dlCap = null; } pdfOK = !!dlCap; renderHead(); })();
+    (async () => {
+      let d = null; try { d = await window.claude.use('dictation') ?? null; } catch {}
+      if (!d) return;
+      let on = false; mic.hidden = false;
+      d.onPartial(({text}) => { partial.textContent = text; });
+      d.onFinal(({text}) => onFinal(text));
+      d.onState(({state: s}) => { on = s === 'listening'; setMic(on); });
+      mic.onclick = () => { if (on) d.stop().catch(() => {}); else d.start().catch(e => { if (e?.code === 'not_granted') mic.hidden = true; }); };
+    })();
+  }
+}
+
+window.claude?.hot?.snapshot?.(() => state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
